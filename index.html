@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus Critica - Plateforme interactive d'analyse socio-économique critique">
+    <title>Nexus Critica - Modélisation Socio-Économique</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <!-- Bibliothèques -->
+    <script src="./chart.js"></script>
+    <!-- Icone de l'onglet -->
+     <link rel="shortcut icon" href="./logo_size_invert.jpg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    Nexus Critica
+                </a>
+                <nav class="nav" role="navigation">
+                    <ul class="nav-list">
+                        <li><a href="#simulation" class="nav-link">Simulation</a></li>
+                        <li><a href="#analysis" class="nav-link">Analyse</a></li>
+                        <li><a href="#workshop" class="nav-link">Atelier</a></li>
+                        <li><a href="#features" class="nav-link">Fonctionnalités</a></li>
+                        <li><a href="#roadmap" class="nav-link">Feuille de Route</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-section">
+                    <button id="loginBtn" class="btn btn-outline">Connexion</button>
+                    <button id="registerBtn" class="btn btn-primary">Inscription</button>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 id="hero-title">Nexus Critica</h1>
+                        <p class="hero-subtitle">Plateforme de modélisation socio-économique interactive</p>
+                        <p class="hero-description">
+                            Explorez les dynamiques sociales complexes à travers des simulations interactives 
+                            et des analyses critiques des modèles économiques. Une approche innovante pour 
+                            comprendre et questionner les structures sociales.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#simulation" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Commencer la simulation
+                            </a>
+                            <a href="#workshop" class="btn btn-secondary">
+                                <i class="fas fa-flask"></i>
+                                Atelier de modélisation
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-graph">
+                            <i class="fas fa-chart-network" style="font-size: 4rem; opacity: 0.7;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation Section -->
+        <section id="simulation" class="simulation-section" aria-labelledby="simulation-title">
+            <div class="container">
+                <h2 id="simulation-title" class="section-title">Simulation de Ségrégation Résidentielle</h2>
+                <p class="section-subtitle">
+                    Basé sur le modèle de Schelling, cette simulation montre comment des préférences individuelles 
+                    modestes peuvent conduire à une ségrégation résidentielle à grande échelle.
+                </p>
+                <div class="simulation-container">
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <label class="control-label">Seuil de Similarité</label>
+                            <div class="slider-container">
+                                <input type="range" min="0" max="100" value="30" class="slider" id="similaritySlider">
+                                <div class="slider-value" id="similarityValue">30%</div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Densité d'Agents</label>
+                            <div class="slider-container">
+                                <input type="range" min="10" max="100" value="80" class="slider" id="densitySlider">
+                                <div class="slider-value" id="densityValue">80%</div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Pourcentage Minoritaire</label>
+                            <div class="slider-container">
+                                <input type="range" min="5" max="50" value="30" class="slider" id="minoritySlider">
+                                <div class="slider-value" id="minorityValue">30%</div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label">Lentilles Théoriques</label>
+                            <div class="lens-selector">
+                                <div class="lens-option active" data-lens="neutral">
+                                    <i class="fas fa-balance-scale lens-icon"></i>
+                                    <span>Neutre</span>
+                                </div>
+                                <div class="lens-option" data-lens="marxist">
+                                    <i class="fas fa-industry lens-icon"></i>
+                                    <span>Marxiste</span>
+                                </div>
+                                <div class="lens-option" data-lens="feminist">
+                                    <i class="fas fa-venus lens-icon"></i>
+                                    <span>Féministe</span>
+                                </div>
+                                <div class="lens-option" data-lens="weberian">
+                                    <i class="fas fa-chart-line lens-icon"></i>
+                                    <span>Webérienne</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <button id="startBtn" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-play"></i>
+                                Démarrer la Simulation
+                            </button>
+                            <button id="stepBtn" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                                <i class="fas fa-step-forward"></i>
+                                Étape Suivante
+                            </button>
+                            <button id="resetBtn" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                                <i class="fas fa-redo"></i>
+                                Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="visualization-area">
+                        <canvas id="simulationCanvas" width="600" height="400"></canvas>
+                        
+                        <div class="metrics-panel">
+                            <div class="metric-card">
+                                <div class="metric-value" id="segregationIndex">0.000</div>
+                                <div class="metric-label">Indice de Ségrégation</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="similarityRate">30%</div>
+                                <div class="metric-label">Taux de Similarité</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="stepCount">0</div>
+                                <div class="metric-label">Étapes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atelier de Modélisation -->
+        <section id="workshop" class="workshop-section">
+            <div class="container">
+                <h2 class="section-title">Atelier de Modélisation Socio-Économique</h2>
+                <p class="section-subtitle">
+                    Créez vos propres modèles ABM ou modifiez des modèles existants pour explorer des phénomènes sociaux complexes
+                </p>
+                
+                <div class="workshop-container">
+                    <div class="model-library">
+                        <h3>Bibliothèque de Modèles</h3>
+                        <div class="model-grid">
+                            <div class="model-card" data-model="schelling">
+                                <div class="model-icon">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                                <h4>Ségrégation de Schelling</h4>
+                                <p>Modèle classique de ségrégation résidentielle</p>
+                                <button class="btn btn-outline load-model">Charger</button>
+                            </div>
+                            <div class="model-card" data-model="commons">
+                                <div class="model-icon">
+                                    <i class="fas fa-fish"></i>
+                                </div>
+                                <h4>Dilemme des Biens Communs</h4>
+                                <p>Gestion des ressources partagées</p>
+                                <button class="btn btn-outline load-model">Charger</button>
+                            </div>
+                            <div class="model-card" data-model="labor">
+                                <div class="model-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h4>Marché du Travail</h4>
+                                <p>Dynamiques d'emploi et discrimination</p>
+                                <button class="btn btn-outline load-model">Charger</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="model-editor">
+                        <h3>Éditeur de Modèle</h3>
+                        <div class="editor-tabs">
+                            <button class="tab-btn active" data-tab="parameters">Paramètres</button>
+                            <button class="tab-btn" data-tab="rules">Règles</button>
+                            <button class="tab-btn" data-tab="visualization">Visualisation</button>
+                        </div>
+                        <div class="editor-content">
+                            <div id="parameters-tab" class="tab-content active">
+                                <div class="parameter-group">
+                                    <h4>Paramètres Généraux</h4>
+                                    <div class="parameter-control">
+                                        <label>Nombre d'Agents</label>
+                                        <input type="number" id="agentCount" value="1000" min="100" max="10000">
+                                    </div>
+                                    <div class="parameter-control">
+                                        <label>Taille de la Grille</label>
+                                        <input type="number" id="gridSize" value="50" min="10" max="100">
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="rules-tab" class="tab-content">
+                                <div class="rule-editor">
+                                    <h4>Règles Comportementales</h4>
+                                    <textarea id="behaviorRules" placeholder="Définissez les règles de comportement des agents..."></textarea>
+                                    <button class="btn btn-primary" id="validateRules">Valider les Règles</button>
+                                </div>
+                            </div>
+                            <div id="visualization-tab" class="tab-content">
+                                <div class="visualization-settings">
+                                    <h4>Paramètres de Visualisation</h4>
+                                    <div class="viz-control">
+                                        <label>Couleur Groupe A</label>
+                                        <input type="color" id="colorGroupA" value="#3498db">
+                                    </div>
+                                    <div class="viz-control">
+                                        <label>Couleur Groupe B</label>
+                                        <input type="color" id="colorGroupB" value="#e74c3c">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Analyse Avancée -->
+        <section id="analysis" class="analysis-section">
+            <div class="container">
+                <h2 class="section-title">Analyse Comparative Avancée</h2>
+                <p class="section-subtitle">
+                    Comparez vos résultats de simulation avec des données réelles et analysez l'impact des paramètres
+                </p>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-chart-line"></i> Données Réelles vs Simulation</h3>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="data-controls">
+                            <select id="dataSource" class="data-select">
+                                <option value="gini">Coefficient de Gini</option>
+                                <option value="gdp">PIB par habitant</option>
+                                <option value="mobility">Mobilité Sociale</option>
+                            </select>
+                            <select id="countrySelect" class="data-select">
+                                <option value="FRA">France</option>
+                                <option value="USA">États-Unis</option>
+                                <option value="SWE">Suède</option>
+                                <option value="BRA">Brésil</option>
+                            </select>
+                        </div>
+                        <p class="chart-description">
+                            Comparez l'indice de ségrégation de votre simulation avec des données réelles de différents pays
+                        </p>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-sliders-h"></i> Sensibilité aux Paramètres</h3>
+                        <div class="chart-container">
+                            <canvas id="sensitivityChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="sensitivity-controls">
+                            <button id="runAnalysis" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Lancer l'analyse
+                            </button>
+                        </div>
+                        <p class="chart-description">
+                            Analysez comment chaque paramètre influence l'indice de ségrégation final
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="export-section">
+                    <h3><i class="fas fa-download"></i> Export des Résultats</h3>
+                    <div class="export-options">
+                        <button id="exportPNG" class="btn btn-secondary">
+                            <i class="fas fa-image"></i> Exporter PNG
+                        </button>
+                        <button id="exportCSV" class="btn btn-secondary">
+                            <i class="fas fa-file-csv"></i> Exporter CSV
+                        </button>
+                        <button id="saveSession" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Sauvegarder la session
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="section-title">Fonctionnalités Principales</h2>
+                <p class="section-subtitle">
+                    Nexus Critica intègre plusieurs outils puissants pour l'analyse socio-économique
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="feature-title">Modélisation ABM</h3>
+                        <p class="feature-description">
+                            Simulations basées sur des agents (Agent-Based Modeling) pour comprendre 
+                            les phénomènes sociaux émergents à partir de comportements individuels.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-glasses"></i>
+                        </div>
+                        <h3 class="feature-title">Lentilles Théoriques</h3>
+                        <p class="feature-description">
+                            Analysez les données à travers différents cadres théoriques des sciences 
+                            sociales : marxiste, féministe, webérienne, et bien d'autres.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="feature-title">Visualisations Interactives</h3>
+                        <p class="feature-description">
+                            Explorez les données avec des graphiques, cartes et réseaux dynamiques 
+                            permettant une analyse approfondie et intuitive.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="feature-title">Données Intégrées</h3>
+                        <p class="feature-description">
+                            Accédez à diverses sources de données socio-économiques : Banque Mondiale, 
+                            ONU, OCDE, et bien d'autres, directement intégrées dans la plateforme.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3 class="feature-title">Analyse de Discours</h3>
+                        <p class="feature-description">
+                            Utilisez des outils NLP pour analyser des corpus textuels et identifier 
+                            des thèmes, cadres et biais dans les discours médiatiques et politiques.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Collaboration</h3>
+                        <p class="feature-description">
+                            Travaillez en équipe sur des projets de recherche, partagez vos analyses 
+                            et collaborez en temps réel sur des modèles complexes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-title">
+            <div class="container">
+                <h2 id="roadmap-title" class="section-title">Feuille de Route</h2>
+                <p class="section-subtitle">
+                    Notre plan de développement sur 18 mois pour faire de Nexus Critica une plateforme complète
+                </p>
+                <div class="roadmap-timeline">
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-content">
+                            <div class="roadmap-period">Trimestres 1-2</div>
+                            <h3 class="roadmap-title">Fondations</h3>
+                            <p>Setup de l'infrastructure technique, intégration des données de base, développement du premier modèle ABM, interface basique de visualisation.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-content">
+                            <div class="roadmap-period">Trimestres 3-4</div>
+                            <h3 class="roadmap-title">Fonctionnalités Core</h3>
+                            <p>Système de lentilles théoriques, module d'analyse de texte basique, cartographie des récits v1, authentification et gestion des projets.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-content">
+                            <div class="roadmap-period">Trimestres 5-6</div>
+                            <h3 class="roadmap-title">Fonctionnalités Avancées</h3>
+                            <p>Éditeur visuel de modèles, analyse de discours avancée (NLP), collaboration en temps réel, mobile responsiveness.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-item-content">
+                            <div class="roadmap-period">Trimestres 7-8</div>
+                            <h3 class="roadmap-title">Polissage & Lancement</h3>
+                            <p>Optimisation des performances, tests utilisateurs intensifs, documentation complète, lancement public et communication.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nexus Critica</h3>
+                    <p>Plateforme interactive d'analyse socio-économique critique.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#simulation"><i class="fas fa-chevron-right"></i> Simulation</a></li>
+                        <li><a href="#analysis"><i class="fas fa-chevron-right"></i> Analyse</a></li>
+                        <li><a href="#workshop"><i class="fas fa-chevron-right"></i> Atelier</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Fonctionnalités</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ressources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tutoriels</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> API</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@nexus-critica.org"><i class="fas fa-envelope"></i> contact@nexus-critica.org</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-bug"></i> Signaler un bug</a></li>
+                        <li><a href="#"><i class="fas fa-lightbulb"></i> Suggestions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nexus Critica. Projet de démonstration. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal d'Authentification -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Connexion à Nexus Critica</h3>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="authPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/simulation.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/workshop.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
